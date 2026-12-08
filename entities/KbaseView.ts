@@ -3,10 +3,10 @@ import { Entity, PrimaryKey, Property } from '@mikro-orm/decorators/es';
 
 @Entity()
 export class KbaseView {
-    @PrimaryKey({ primary: true, type: 'number' })
+    @PrimaryKey({ type: 'number' })
     item_id!: number;
 
-    @PrimaryKey({ primary: true, type: 'string', length: 255 })
+    @PrimaryKey({ type: 'string', length: 255 })
     referrer!: number;
 
     @Property({ type: 'number', columnType: 'int' })

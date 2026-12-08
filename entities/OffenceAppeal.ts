@@ -4,7 +4,7 @@ import { Offence } from '../SchemaExports.js';
 
 @Entity()
 export class OffenceAppeal {
-    @PrimaryKey({ unique: true, type: 'number' })
+    @PrimaryKey({ unique: true, type: 'number', autoincrement: true })
     id!: number;
 
     @ManyToOne(() => Offence)

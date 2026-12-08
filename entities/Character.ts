@@ -5,7 +5,7 @@ import { Offence, Account, CharacterLogin, ForumPost, ForumThread, ForumGroup } 
 
 @Entity()
 export class Character {
-    @PrimaryKey({ unique: true, type: 'number' })
+    @PrimaryKey({ unique: true, type: 'number', autoincrement: true })
     id!: number;
 
     @Property({ unique: true, type: 'string' })

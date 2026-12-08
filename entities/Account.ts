@@ -5,7 +5,7 @@ import { Character } from '../SchemaExports.js';
 
 @Entity()
 export class Account {
-    @PrimaryKey({ unique: true, type: 'number' })
+    @PrimaryKey({ unique: true, type: 'number', autoincrement: true })
     id!: number;
 
     @Property({ type: 'string', nullable: true })

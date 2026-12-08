@@ -3,10 +3,10 @@ import { Entity, PrimaryKey, Property } from '@mikro-orm/decorators/es';
 
 @Entity()
 export class KbaseRelationship {
-    @PrimaryKey({ primary: true, type: 'number' })
+    @PrimaryKey({ type: 'number' })
     child_id!: number;
 
-    @PrimaryKey({ primary: true, type: 'number' })
+    @PrimaryKey({ type: 'number' })
     parent_id!: number;
 
     @Property({ type: 'number', nullable: true })

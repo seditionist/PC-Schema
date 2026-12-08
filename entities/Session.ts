@@ -1,5 +1,6 @@
 /* eslint-disable indent */
 import { Entity, ManyToOne, PrimaryKey, Property } from '@mikro-orm/decorators/es';
+import { Opt } from '@mikro-orm/core';
 import { Character } from '../SchemaExports.js';
 
 @Entity()
@@ -10,8 +11,8 @@ export class Session {
     @ManyToOne(() => Character, { primary: true, joinColumn: 'character_id' })
     character!: Character;
 
-    @Property({ type: 'string' })
-    profile!: string;
+    @Property({ type: 'string', default: 'main' })
+    profile: string & Opt = 'main';
 
     @Property({ type: 'number' })
     world!: number;

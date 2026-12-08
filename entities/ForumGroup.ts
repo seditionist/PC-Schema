@@ -5,7 +5,7 @@ import { Character, ForumPermission } from '../SchemaExports.js';
 
 @Entity()
 export class ForumGroup {
-    @PrimaryKey({ unique: true, type: 'number' })
+    @PrimaryKey({ unique: true, type: 'number', autoincrement: true })
     id!: number;
 
     @Property({ type: 'number', default: 0 })

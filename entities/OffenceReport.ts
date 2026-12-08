@@ -5,7 +5,7 @@ import { Opt, sql } from '@mikro-orm/core';
 
 @Entity()
 export class OffenceReport {
-    @PrimaryKey({ unique: true, type: 'number' })
+    @PrimaryKey({ unique: true, type: 'number', autoincrement: true })
     id!: number;
 
     @OneToOne(() => Offence, { nullable: true })
@@ -26,8 +26,8 @@ export class OffenceReport {
     @Property({ type: 'string' })
     reported!: string;
 
-    @Property({ type: 'string' })
-    profile!: string;
+    @Property({ type: 'string', default: 'main' })
+    profile: string & Opt = 'main';
 
     @Property({ type: 'string' })
     uuid!: string;
